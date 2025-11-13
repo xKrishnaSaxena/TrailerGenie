@@ -1,0 +1,12 @@
+moviepy==2.1.2  # Explicit v2; or keep >=1.0.3 if you prefer v1 downgrade
+scenedetect[opencv]>=0.6.3
+openai-whisper>=20231117
+transformers>=4.35.0
+deepface>=0.0.79
+torch>=2.1.0
+opencv-python>=4.8.1
+numpy>=1.24.0
+librosa>=0.10.0
+scipy>=1.11.0
+streamlit>=1.28.0
+tf-keras>=0.16.0
