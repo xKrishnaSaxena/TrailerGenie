@@ -1,7 +1,7 @@
 import argparse
 import os
-from moviepy.editor import VideoFileClip, concatenate_videoclips, TextClip, CompositeVideoClip
-from moviepy.video.fx.all import fadein, fadeout, crop, speedx, mirror_x, colorx, lum_contrast
+from moviepy.editor import VideoFileClip, concatenate_videoclips
+from moviepy.video.fx.all import fadein, fadeout, speedx, mirror_x, colorx, lum_contrast
 from moviepy.audio.fx.all import audio_fadein, audio_fadeout
 from scenedetect import detect, ContentDetector
 import whisper
@@ -13,7 +13,6 @@ import subprocess
 from collections import defaultdict
 import time
 import random
-from moviepy.video.VideoClip import ImageClip
 
 class DynamicTrailerGenie:
     def __init__(self, video_path):
@@ -431,20 +430,6 @@ class DynamicTrailerGenie:
         
         return clip
 
-    def _add_text_overlays_safe(self, final_clip, selected_scenes):
-        """Add text overlays without ImageMagick dependency."""
-        try:
-            if len(selected_scenes) < 3:
-                return final_clip
-                
-            # We'll create simple text using a different approach
-            # For now, skip text overlays to avoid ImageMagick issues
-            print("Note: Text overlays skipped (ImageMagick not available)")
-            return final_clip
-            
-        except Exception as e:
-            print(f"Text overlay skipped: {str(e)}")
-            return final_clip
 
     def step4_dynamic_assembly(self, selected_scenes, output_path="dynamic_trailer.mp4"):
         """Dynamic assembly with varied transitions and effects."""
@@ -484,9 +469,6 @@ class DynamicTrailerGenie:
         
         try:
             final = concatenate_videoclips(clips, method="compose")
-            
-            # Add safe text overlays
-            final = self._add_text_overlays_safe(final, selected_scenes)
             
             # Enhanced audio effects
             final = final.fx(audio_fadein, 3).fx(audio_fadeout, 4)
